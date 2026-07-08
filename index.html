@@ -1,0 +1,1451 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CHARMINGPARTS — Pusat Sparepart Kendaraan Listrik Berkualitas</title>
+  <meta name="description" content="CHARMINGPARTS, pusat sparepart kendaraan listrik berkualitas: baterai, motor listrik, controller, charger, dan aksesoris." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+:root {
+  --color-bg: #070A14;
+  --color-bg-soft: #0D1224;
+  --color-surface: #121831;
+  --color-surface-2: #182040;
+  --color-border: rgba(255,255,255,0.08);
+  --color-primary: #00D9FF;
+  --color-primary-soft: rgba(0,217,255,0.12);
+  --color-secondary: #2D6BFF;
+  --color-white: #FFFFFF;
+  --color-text: #E7ECF7;
+  --color-text-muted: #8B95A8;
+  --color-success: #2BD576;
+  --color-warning: #FFB020;
+  --font-display: 'Space Grotesk', sans-serif;
+  --font-body: 'Inter', sans-serif;
+  --container-w: 1180px;
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 24px;
+  --shadow-glow: 0 0 40px rgba(0,217,255,0.18);
+  --transition: 0.25s ease;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { font-family: var(--font-body); background: var(--color-bg); color: var(--color-text); line-height: 1.6; overflow-x: hidden; }
+img { max-width: 100%; display: block; }
+a { text-decoration: none; color: inherit; }
+ul { list-style: none; }
+button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+input, textarea, select { font-family: inherit; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  html { scroll-behavior: auto; }
+}
+a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible {
+  outline: 2px solid var(--color-primary); outline-offset: 2px;
+}
+.container { max-width: var(--container-w); margin: 0 auto; padding: 0 24px; }
+.text-gradient {
+  background: linear-gradient(90deg, var(--color-primary), var(--color-secondary));
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.eyebrow {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--color-primary); font-weight: 600; margin-bottom: 14px;
+}
+.eyebrow--center { display: flex; justify-content: center; width: 100%; }
+.eyebrow__dot {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: var(--color-primary); box-shadow: 0 0 8px 2px var(--color-primary);
+}
+.section { padding: 96px 0; position: relative; }
+.section__title {
+  font-family: var(--font-display); font-weight: 600;
+  font-size: clamp(1.7rem, 3.2vw, 2.6rem); margin-bottom: 16px; letter-spacing: -0.01em;
+}
+.section__title--center { text-align: center; max-width: 700px; margin: 0 auto 56px; }
+
+/* BUTTONS */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 14px 28px; font-weight: 600; font-size: 0.95rem;
+  border-radius: var(--radius-sm);
+  transition: transform var(--transition), box-shadow var(--transition), background var(--transition);
+  white-space: nowrap;
+}
+.btn--primary {
+  background: linear-gradient(90deg, var(--color-primary), var(--color-secondary));
+  color: #04101C; box-shadow: 0 8px 24px rgba(0,217,255,0.25);
+}
+.btn--primary:hover { transform: translateY(-2px); box-shadow: 0 12px 30px rgba(0,217,255,0.38); }
+.btn--ghost { border: 1px solid var(--color-border); color: var(--color-text); background: rgba(255,255,255,0.02); }
+.btn--ghost:hover { border-color: var(--color-primary); color: var(--color-primary); }
+.btn--block { width: 100%; }
+.btn--sm { padding: 9px 16px; font-size: 0.82rem; }
+.btn-icon {
+  position: relative; width: 42px; height: 42px;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 50%; color: var(--color-text);
+  transition: background var(--transition), color var(--transition);
+}
+.btn-icon:hover { background: rgba(255,255,255,0.06); color: var(--color-primary); }
+.badge {
+  position: absolute; top: -2px; right: -2px;
+  background: var(--color-primary); color: #04101C;
+  font-size: 0.65rem; font-weight: 700;
+  width: 18px; height: 18px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+}
+
+/* HEADER */
+.header {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  background: rgba(7,10,20,0.7); backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--color-border);
+}
+.header__inner { display: flex; align-items: center; justify-content: space-between; height: 76px; }
+.logo { display: flex; align-items: center; gap: 10px; }
+.logo__mark { color: var(--color-primary); display: flex; }
+.logo__text { font-family: var(--font-display); font-weight: 700; font-size: 1.15rem; letter-spacing: -0.01em; }
+.logo__accent { color: var(--color-primary); }
+.nav { display: flex; align-items: center; gap: 32px; }
+.nav__link {
+  font-size: 0.9rem; font-weight: 500; color: var(--color-text-muted);
+  transition: color var(--transition); position: relative;
+}
+.nav__link:hover { color: var(--color-white); }
+.nav__link::after {
+  content: ''; position: absolute; left: 0; bottom: -6px;
+  width: 0; height: 2px; background: var(--color-primary); transition: width var(--transition);
+}
+.nav__link:hover::after { width: 100%; }
+.header__actions { display: flex; align-items: center; gap: 8px; }
+.hamburger { display: none; flex-direction: column; gap: 5px; }
+.hamburger span { width: 20px; height: 2px; background: var(--color-text); border-radius: 2px; display: block; }
+
+/* HERO */
+.hero { position: relative; padding: 168px 0 100px; overflow: hidden; }
+.hero__grid {
+  position: absolute; inset: 0;
+  background-image: linear-gradient(rgba(0,217,255,0.06) 1px, transparent 1px), linear-gradient(90deg, rgba(0,217,255,0.06) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, black 10%, transparent 70%);
+  -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, black 10%, transparent 70%);
+  z-index: 0;
+}
+.hero__inner {
+  position: relative; z-index: 1;
+  display: grid; grid-template-columns: 1.1fr 0.9fr; align-items: center; gap: 48px;
+}
+.hero__title {
+  font-family: var(--font-display); font-weight: 700;
+  font-size: clamp(2.2rem, 4.6vw, 3.6rem); line-height: 1.12; letter-spacing: -0.015em; margin-bottom: 22px;
+}
+.hero__desc { color: var(--color-text-muted); font-size: 1.02rem; max-width: 480px; margin-bottom: 32px; }
+.hero__cta { display: flex; gap: 14px; margin-bottom: 40px; flex-wrap: wrap; }
+.hero__perks { display: grid; grid-template-columns: repeat(2, auto); gap: 12px 28px; }
+.hero__perks li { display: flex; align-items: center; gap: 10px; font-size: 0.9rem; font-weight: 500; color: var(--color-text-muted); }
+.hero__perks svg { color: var(--color-primary); flex-shrink: 0; }
+.hero__visual { position: relative; display: flex; justify-content: center; }
+.hero__glow {
+  position: absolute; width: 360px; height: 360px;
+  background: radial-gradient(circle, rgba(0,217,255,0.25), transparent 70%);
+  filter: blur(10px); z-index: 0;
+}
+.hero__bike { position: relative; z-index: 1; width: 100%; max-width: 460px; color: var(--color-primary); }
+.hero__battery { fill: rgba(0,217,255,0.18); stroke: currentColor; stroke-width: 3; }
+.circuit { color: var(--color-secondary); }
+
+/* ABOUT */
+.about { background: var(--color-bg-soft); }
+.about__grid { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 56px; margin-bottom: 48px; }
+.about__text h3 { font-family: var(--font-display); font-size: 1.3rem; margin-bottom: 14px; }
+.about__text p { color: var(--color-text-muted); }
+.about__cards { display: grid; gap: 20px; }
+.card-soft {
+  background: var(--color-surface); border: 1px solid var(--color-border);
+  border-radius: var(--radius-md); padding: 22px;
+  transition: transform var(--transition), border-color var(--transition);
+}
+.card-soft:hover { transform: translateY(-3px); border-color: rgba(0,217,255,0.35); }
+.card-soft__icon {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 42px; height: 42px; border-radius: var(--radius-sm);
+  background: var(--color-primary-soft); color: var(--color-primary); margin-bottom: 12px;
+}
+.card-soft h4 { font-family: var(--font-display); margin-bottom: 6px; font-size: 1.05rem; }
+.card-soft p { color: var(--color-text-muted); font-size: 0.92rem; }
+.about__note {
+  border-left: 3px solid var(--color-primary); background: rgba(0,217,255,0.05);
+  padding: 22px 26px; border-radius: 0 var(--radius-md) var(--radius-md) 0; color: var(--color-text-muted);
+}
+.about__note strong { color: var(--color-white); display: block; margin-bottom: 6px; }
+
+/* CATALOG */
+.catalog__toolbar {
+  display: flex; gap: 16px; flex-wrap: wrap;
+  justify-content: space-between; align-items: center; margin-bottom: 40px;
+}
+.search-box {
+  flex: 1; min-width: 240px; display: flex; align-items: center; gap: 10px;
+  background: var(--color-surface); border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm); padding: 12px 16px; color: var(--color-text-muted);
+}
+.search-box input { flex: 1; background: none; border: none; color: var(--color-text); outline: none; font-size: 0.92rem; }
+.search-box input::placeholder { color: var(--color-text-muted); }
+.catalog__filters { display: flex; gap: 12px; flex-wrap: wrap; }
+.catalog__filters select {
+  background: var(--color-surface); border: 1px solid var(--color-border);
+  color: var(--color-text); padding: 12px 14px; border-radius: var(--radius-sm);
+  font-size: 0.88rem; outline: none; cursor: pointer;
+}
+.catalog__filters select:hover { border-color: var(--color-primary); }
+.product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 24px; }
+.empty-state { text-align: center; color: var(--color-text-muted); padding: 40px 0; }
+
+/* PRODUCT CARD */
+.product-card {
+  background: var(--color-surface); border: 1px solid var(--color-border);
+  border-radius: var(--radius-md); overflow: hidden;
+  display: flex; flex-direction: column;
+  transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
+}
+.product-card:hover { transform: translateY(-6px); border-color: rgba(0,217,255,0.4); box-shadow: var(--shadow-glow); }
+.product-card__image {
+  position: relative; aspect-ratio: 4/3;
+  background: linear-gradient(145deg, var(--color-surface-2), var(--color-bg-soft));
+  display: flex; align-items: center; justify-content: center; color: var(--color-primary);
+  overflow: hidden;
+}
+/* Foto produk jika ada */
+.product-card__image img {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; object-position: center;
+  transition: transform 0.4s ease;
+}
+.product-card:hover .product-card__image img { transform: scale(1.05); }
+
+.product-card__stock {
+  position: absolute; top: 12px; right: 12px; z-index: 2;
+  font-size: 0.68rem; font-weight: 700; letter-spacing: 0.04em;
+  padding: 5px 10px; border-radius: 20px;
+  background: rgba(43,213,118,0.18); color: var(--color-success);
+  backdrop-filter: blur(6px);
+}
+.product-card__stock.low { background: rgba(255,176,32,0.18); color: var(--color-warning); }
+.product-card__stock.out { background: rgba(255,92,92,0.18); color: #FF5C5C; }
+.product-card__body { padding: 20px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+.product-card__cat { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--color-primary); font-weight: 700; }
+.product-card__name { font-family: var(--font-display); font-size: 1.04rem; font-weight: 600; }
+.product-card__desc { font-size: 0.85rem; color: var(--color-text-muted); flex: 1; }
+.product-card__price { font-size: 1.15rem; font-weight: 700; color: var(--color-white); margin-top: 4px; }
+.product-card__actions { display: flex; gap: 10px; margin-top: 8px; }
+.product-card__actions .btn { flex: 1; padding: 11px 14px; font-size: 0.84rem; }
+
+/* MODAL */
+.modal-overlay {
+  position: fixed; inset: 0; z-index: 200;
+  background: rgba(3,5,12,0.75); backdrop-filter: blur(4px);
+  display: flex; align-items: center; justify-content: center; padding: 24px;
+  opacity: 0; visibility: hidden; transition: opacity var(--transition), visibility var(--transition);
+}
+.modal-overlay.active { opacity: 1; visibility: visible; }
+.modal {
+  background: var(--color-surface); border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg); max-width: 720px; width: 100%;
+  max-height: 86vh; overflow-y: auto; position: relative;
+  transform: scale(0.95) translateY(10px); transition: transform var(--transition);
+}
+.modal-overlay.active .modal { transform: scale(1) translateY(0); }
+.modal__close {
+  position: absolute; top: 16px; right: 16px; z-index: 10;
+  width: 38px; height: 38px; border-radius: 50%;
+  background: rgba(0,0,0,0.5); color: var(--color-white);
+  display: flex; align-items: center; justify-content: center; transition: background var(--transition);
+}
+.modal__close:hover { background: rgba(0,217,255,0.3); }
+.modal__body { display: grid; grid-template-columns: 1fr 1fr; }
+.modal__image {
+  background: linear-gradient(145deg, var(--color-surface-2), var(--color-bg-soft));
+  display: flex; align-items: center; justify-content: center;
+  color: var(--color-primary); padding: 40px;
+  border-radius: var(--radius-lg) 0 0 var(--radius-lg);
+  overflow: hidden; min-height: 260px; position: relative;
+}
+.modal__image img {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; object-position: center; border-radius: var(--radius-lg) 0 0 var(--radius-lg);
+}
+.modal__info { padding: 32px; display: flex; flex-direction: column; gap: 10px; }
+.modal__info .product-card__cat { margin-bottom: 0; }
+.modal__info h3 { font-family: var(--font-display); font-size: 1.4rem; }
+.modal__price { font-size: 1.5rem; font-weight: 700; color: var(--color-primary); }
+.modal__specs { list-style: none; display: grid; gap: 6px; margin: 10px 0; }
+.modal__specs li {
+  display: flex; justify-content: space-between; font-size: 0.88rem; color: var(--color-text-muted);
+  border-bottom: 1px dashed var(--color-border); padding-bottom: 6px;
+}
+.modal__specs li span:last-child { color: var(--color-text); font-weight: 500; }
+.modal__desc { color: var(--color-text-muted); font-size: 0.9rem; }
+.modal__stock-badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 0.82rem; font-weight: 600; padding: 6px 12px;
+  border-radius: 20px;
+}
+.modal__stock-badge.available { background: rgba(43,213,118,0.12); color: var(--color-success); }
+.modal__stock-badge.low { background: rgba(255,176,32,0.12); color: var(--color-warning); }
+.modal__stock-badge.out { background: rgba(255,92,92,0.12); color: #FF5C5C; }
+
+/* CART */
+.cart-overlay {
+  position: fixed; inset: 0; z-index: 198;
+  background: rgba(3,5,12,0.6); opacity: 0; visibility: hidden;
+  transition: opacity var(--transition), visibility var(--transition);
+}
+.cart-overlay.active { opacity: 1; visibility: visible; }
+.cart-panel {
+  position: fixed; top: 0; right: 0; bottom: 0; z-index: 199;
+  width: min(400px, 92vw); background: var(--color-bg-soft);
+  border-left: 1px solid var(--color-border); display: flex; flex-direction: column;
+  transform: translateX(100%); transition: transform var(--transition);
+}
+.cart-panel.active { transform: translateX(0); }
+.cart-panel__header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 22px 24px; border-bottom: 1px solid var(--color-border);
+}
+.cart-panel__header h3 { font-family: var(--font-display); font-size: 1.1rem; }
+.cart-panel__items { flex: 1; overflow-y: auto; padding: 16px 24px; display: flex; flex-direction: column; gap: 16px; }
+.cart-panel__footer { padding: 20px 24px; border-top: 1px solid var(--color-border); }
+.cart-panel__subtotal {
+  display: flex; justify-content: space-between; align-items: baseline;
+  margin-bottom: 16px; font-size: 0.95rem;
+}
+.cart-panel__subtotal strong { font-size: 1.2rem; color: var(--color-primary); }
+.cart-empty { color: var(--color-text-muted); text-align: center; padding: 40px 0; font-size: 0.9rem; }
+.cart-item { display: grid; grid-template-columns: 56px 1fr auto; gap: 12px; align-items: center; }
+.cart-item__thumb {
+  width: 56px; height: 56px; border-radius: var(--radius-sm);
+  background: var(--color-surface-2); display: flex; align-items: center; justify-content: center;
+  color: var(--color-primary); overflow: hidden; flex-shrink: 0;
+}
+.cart-item__thumb img { width: 100%; height: 100%; object-fit: cover; }
+.cart-item__name { font-size: 0.88rem; font-weight: 600; margin-bottom: 4px; }
+.cart-item__price { font-size: 0.8rem; color: var(--color-text-muted); }
+.cart-item__qty { display: flex; align-items: center; gap: 6px; margin-top: 6px; }
+.cart-item__qty button {
+  width: 22px; height: 22px; border-radius: 50%;
+  background: var(--color-surface-2); font-size: 0.85rem;
+  display: flex; align-items: center; justify-content: center;
+  transition: background var(--transition), color var(--transition);
+}
+.cart-item__qty button:hover { background: var(--color-primary-soft); color: var(--color-primary); }
+.cart-item__qty span { font-size: 0.88rem; font-weight: 600; min-width: 20px; text-align: center; }
+.cart-item__remove { justify-self: end; color: var(--color-text-muted); transition: color var(--transition); }
+.cart-item__remove:hover { color: #FF5C5C; }
+
+/* CHECKOUT */
+.checkout { background: var(--color-bg-soft); }
+.checkout__inner { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 48px; align-items: start; }
+.checkout__intro { color: var(--color-text-muted); margin-bottom: 28px; max-width: 480px; }
+.form { display: flex; flex-direction: column; gap: 18px; }
+.form__row { display: flex; flex-direction: column; gap: 6px; }
+.form__row--split { flex-direction: row; gap: 16px; }
+.form__row--split > div { flex: 1; display: flex; flex-direction: column; gap: 6px; }
+.form label { font-size: 0.85rem; font-weight: 600; color: var(--color-text-muted); }
+.form input, .form textarea {
+  background: var(--color-surface); border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm); padding: 13px 16px; color: var(--color-text);
+  outline: none; font-size: 0.92rem; transition: border-color var(--transition); resize: vertical;
+}
+.form input:focus, .form textarea:focus { border-color: var(--color-primary); }
+.payment-options { display: flex; gap: 12px; flex-wrap: wrap; }
+.payment-option {
+  display: flex; align-items: center; gap: 8px;
+  border: 1px solid var(--color-border); border-radius: var(--radius-sm);
+  padding: 10px 16px; font-size: 0.88rem; cursor: pointer;
+  transition: border-color var(--transition), background var(--transition);
+}
+.payment-option:has(input:checked) { border-color: var(--color-primary); background: var(--color-primary-soft); }
+.payment-option input { accent-color: var(--color-primary); }
+.order-summary {
+  background: var(--color-surface); border: 1px solid var(--color-border);
+  border-radius: var(--radius-md); padding: 26px; position: sticky; top: 100px;
+}
+.order-summary h3 { font-family: var(--font-display); margin-bottom: 18px; font-size: 1.05rem; }
+.order-summary__items { display: flex; flex-direction: column; gap: 12px; margin-bottom: 18px; }
+.order-summary__row { display: flex; justify-content: space-between; font-size: 0.88rem; color: var(--color-text-muted); }
+.order-summary__row span:last-child { color: var(--color-text); }
+.order-summary__total {
+  display: flex; justify-content: space-between; align-items: baseline;
+  border-top: 1px solid var(--color-border); padding-top: 16px; font-weight: 600;
+}
+.order-summary__total strong { font-size: 1.3rem; color: var(--color-primary); }
+.order-summary__empty { color: var(--color-text-muted); font-size: 0.88rem; }
+
+/* TESTIMONIALS */
+.testimonial-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 22px; }
+.testimonial-card {
+  background: var(--color-surface); border: 1px solid var(--color-border);
+  border-radius: var(--radius-md); padding: 24px;
+  transition: transform var(--transition), border-color var(--transition);
+}
+.testimonial-card:hover { transform: translateY(-4px); border-color: rgba(0,217,255,0.3); }
+.testimonial-card__stars { color: var(--color-primary); margin-bottom: 12px; display: flex; gap: 3px; font-size: 1.1rem; }
+.testimonial-card__text { color: var(--color-text-muted); font-size: 0.92rem; margin-bottom: 18px; line-height: 1.7; }
+.testimonial-card__author { display: flex; align-items: center; gap: 12px; }
+.testimonial-card__avatar {
+  width: 42px; height: 42px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-display); font-weight: 700;
+  background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+  color: #04101C; flex-shrink: 0; font-size: 0.9rem;
+}
+.testimonial-card__author strong { display: block; font-size: 0.88rem; }
+.testimonial-card__author span { font-size: 0.78rem; color: var(--color-text-muted); }
+
+/* FAQ */
+.accordion { max-width: 760px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
+.accordion__item { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-md); overflow: hidden; }
+.accordion__header {
+  width: 100%; padding: 20px 22px; display: flex; align-items: center; justify-content: space-between;
+  font-weight: 600; font-size: 0.96rem; text-align: left; cursor: pointer;
+  transition: color var(--transition);
+}
+.accordion__header:hover { color: var(--color-primary); }
+.accordion__header svg { transition: transform var(--transition); color: var(--color-primary); flex-shrink: 0; }
+.accordion__item.active .accordion__header svg { transform: rotate(180deg); }
+.accordion__body { max-height: 0; overflow: hidden; transition: max-height 0.35s ease; }
+.accordion__body p { padding: 0 22px 20px; color: var(--color-text-muted); font-size: 0.9rem; line-height: 1.7; }
+
+/* CONTACT */
+.contact__inner { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
+.contact-list { display: flex; flex-direction: column; gap: 16px; margin: 24px 0 28px; }
+.contact-list li { display: flex; align-items: center; gap: 14px; color: var(--color-text-muted); font-size: 0.92rem; }
+.contact-list svg { color: var(--color-primary); flex-shrink: 0; }
+.map-placeholder {
+  background: var(--color-surface); border: 1px dashed var(--color-border);
+  border-radius: var(--radius-md); height: 180px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 10px; color: var(--color-text-muted); font-size: 0.85rem;
+}
+.map-placeholder svg { color: var(--color-primary); }
+.contact-form { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-md); padding: 28px; }
+.contact-form h3 { font-family: var(--font-display); margin-bottom: 18px; }
+
+/* FOOTER */
+.footer { background: #04060D; border-top: 1px solid var(--color-border); padding-top: 64px; }
+.footer__inner { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 40px; padding-bottom: 40px; }
+.footer__brand p { color: var(--color-text-muted); font-size: 0.88rem; margin-top: 14px; max-width: 280px; }
+.logo--footer { margin-bottom: 4px; }
+.footer__col h4 { font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 16px; color: var(--color-text-muted); }
+.footer__col a { display: block; font-size: 0.9rem; color: var(--color-text); margin-bottom: 10px; transition: color var(--transition); }
+.footer__col a:hover { color: var(--color-primary); }
+.social-row { display: flex; gap: 10px; }
+.social-icon {
+  width: 38px; height: 38px; border-radius: 50%;
+  border: 1px solid var(--color-border); display: flex; align-items: center; justify-content: center;
+  transition: border-color var(--transition), color var(--transition);
+}
+.social-icon:hover { border-color: var(--color-primary); color: var(--color-primary); }
+.footer__bottom { border-top: 1px solid var(--color-border); padding: 22px 0; text-align: center; font-size: 0.8rem; color: var(--color-text-muted); }
+
+/* TOAST */
+.toast {
+  position: fixed; bottom: 28px; left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background: var(--color-surface-2); border: 1px solid rgba(0,217,255,0.4);
+  color: var(--color-white); padding: 14px 24px; border-radius: var(--radius-sm);
+  font-size: 0.88rem; font-weight: 500; display: flex; align-items: center; gap: 10px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.4); opacity: 0; visibility: hidden;
+  transition: opacity var(--transition), transform var(--transition), visibility var(--transition);
+  z-index: 300; pointer-events: none;
+}
+.toast.show { opacity: 1; visibility: visible; transform: translateX(-50%) translateY(0); }
+.toast::before {
+  content: ''; width: 8px; height: 8px; border-radius: 50%;
+  background: var(--color-primary); flex-shrink: 0; box-shadow: 0 0 8px 2px var(--color-primary);
+}
+
+/* BACK TO TOP */
+.back-to-top {
+  position: fixed; bottom: 28px; right: 28px; z-index: 90;
+  width: 46px; height: 46px; border-radius: 50%;
+  background: var(--color-surface-2); border: 1px solid var(--color-border);
+  color: var(--color-primary); display: flex; align-items: center; justify-content: center;
+  opacity: 0; visibility: hidden; transform: translateY(10px);
+  transition: opacity var(--transition), visibility var(--transition), transform var(--transition), border-color var(--transition);
+}
+.back-to-top.show { opacity: 1; visibility: visible; transform: translateY(0); }
+.back-to-top:hover { border-color: var(--color-primary); box-shadow: var(--shadow-glow); }
+
+/* ANIMATE */
+[data-animate] { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
+[data-animate].in-view { opacity: 1; transform: translateY(0); }
+
+/* RESPONSIVE */
+@media (max-width: 960px) {
+  .hero__inner { grid-template-columns: 1fr; text-align: center; }
+  .hero__perks { grid-template-columns: 1fr 1fr; justify-content: center; }
+  .hero__cta { justify-content: center; }
+  .hero__desc { margin-inline: auto; }
+  .about__grid { grid-template-columns: 1fr; }
+  .checkout__inner { grid-template-columns: 1fr; }
+  .order-summary { position: static; }
+  .contact__inner { grid-template-columns: 1fr; }
+  .footer__inner { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 768px) {
+  .nav { display: none; }
+  .hamburger { display: flex; }
+  .nav.mobile-open {
+    display: flex; flex-direction: column;
+    position: absolute; top: 76px; left: 0; right: 0;
+    background: var(--color-bg-soft); border-bottom: 1px solid var(--color-border);
+    padding: 20px 24px; gap: 18px;
+  }
+  .section { padding: 64px 0; }
+  .modal__body { grid-template-columns: 1fr; }
+  .modal__image {
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0; padding: 30px; min-height: 200px;
+  }
+  .modal__image img { border-radius: var(--radius-lg) var(--radius-lg) 0 0; }
+  .footer__inner { grid-template-columns: 1fr; gap: 32px; }
+  .form__row--split { flex-direction: column; }
+}
+@media (max-width: 480px) {
+  .hero__perks { grid-template-columns: 1fr; }
+  .container { padding: 0 18px; }
+  .catalog__toolbar { flex-direction: column; align-items: stretch; }
+}
+</style>
+</head>
+<body>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- HEADER -->
+  <header class="header" id="header">
+    <div class="container header__inner">
+      <a href="#beranda" class="logo">
+        <span class="logo__mark">
+          <svg viewBox="0 0 32 32" width="28" height="28" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M18 2 L7 18 H14.5 L13 30 L25 13 H17.5 L18 2 Z" fill="currentColor"/>
+          </svg>
+        </span>
+        <span class="logo__text">CHARMING<span class="logo__accent">PARTS</span></span>
+      </a>
+      <nav class="nav" id="nav">
+        <a href="#beranda" class="nav__link">Beranda</a>
+        <a href="#tentang" class="nav__link">Tentang Kami</a>
+        <a href="#katalog" class="nav__link">Katalog</a>
+        <a href="#testimoni" class="nav__link">Testimoni</a>
+        <a href="#faq" class="nav__link">FAQ</a>
+        <a href="#kontak" class="nav__link">Kontak</a>
+      </nav>
+      <div class="header__actions">
+        <button class="btn-icon" id="cartToggle" aria-label="Buka keranjang belanja">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8">
+            <circle cx="9" cy="21" r="1.4" fill="currentColor" stroke="none"/>
+            <circle cx="18" cy="21" r="1.4" fill="currentColor" stroke="none"/>
+            <path d="M2.5 3h2.4l2.1 12.2a2 2 0 0 0 2 1.7h8.6a2 2 0 0 0 2-1.6l1.4-7.8H6.2"/>
+          </svg>
+          <span class="badge" id="cartCount">0</span>
+        </button>
+        <button class="btn-icon hamburger" id="hamburger" aria-label="Buka menu navigasi">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero" id="beranda">
+      <div class="hero__grid" aria-hidden="true"></div>
+      <div class="container hero__inner">
+        <div class="hero__copy" data-animate="fade-up">
+          <p class="eyebrow"><span class="eyebrow__dot"></span> Sparepart EV Bersertifikat</p>
+          <h1 class="hero__title">
+            Solusi Sparepart<br />Kendaraan Listrik<br />
+            <span class="text-gradient">Terlengkap</span>
+          </h1>
+          <p class="hero__desc">
+            CHARMINGPARTS menghadirkan baterai, motor, controller, dan aksesoris kendaraan
+            listrik berkualitas tinggi untuk menjaga performa kendaraan Anda tetap maksimal.
+          </p>
+          <div class="hero__cta">
+            <a href="#katalog" class="btn btn--primary">
+              Lihat Produk
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <a href="#tentang" class="btn btn--ghost">Tentang Kami</a>
+          </div>
+          <ul class="hero__perks">
+            <li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg> Produk Original</li>
+            <li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg> Garansi Produk</li>
+            <li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg> Pengiriman Cepat</li>
+            <li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg> Harga Kompetitif</li>
+          </ul>
+        </div>
+        <div class="hero__visual" data-animate="fade-up" data-delay="150">
+          <div class="hero__glow"></div>
+          <svg class="hero__bike" viewBox="0 0 480 320" xmlns="http://www.w3.org/2000/svg">
+            <g class="circuit" stroke="currentColor" stroke-width="1.5" fill="none" opacity="0.35">
+              <path d="M20 40 H140 L160 60 H300"/>
+              <circle cx="140" cy="40" r="3" fill="currentColor" stroke="none"/>
+              <circle cx="300" cy="60" r="3" fill="currentColor" stroke="none"/>
+              <path d="M460 280 H360 L340 260 H220"/>
+              <circle cx="360" cy="280" r="3" fill="currentColor" stroke="none"/>
+            </g>
+            <g>
+              <ellipse cx="240" cy="270" rx="210" ry="14" fill="#000" opacity="0.25"/>
+              <circle cx="110" cy="240" r="46" fill="none" stroke="currentColor" stroke-width="6"/>
+              <circle cx="110" cy="240" r="14" fill="currentColor"/>
+              <circle cx="370" cy="240" r="46" fill="none" stroke="currentColor" stroke-width="6"/>
+              <circle cx="370" cy="240" r="14" fill="currentColor"/>
+              <path d="M70 240 L110 150 L230 150 L260 195 L420 195 L400 240" fill="none" stroke="currentColor" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+              <path d="M150 150 L150 110 L210 110" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"/>
+              <rect x="195" y="170" width="80" height="34" rx="6" class="hero__battery" />
+              <path d="M260 195 L300 150 L340 150" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- TENTANG -->
+    <section class="section about" id="tentang">
+      <div class="container">
+        <p class="eyebrow eyebrow--center"><span class="eyebrow__dot"></span> Tentang Kami</p>
+        <h2 class="section__title section__title--center">Bergerak Bersama Energi Bersih</h2>
+        <div class="about__grid">
+          <div class="about__text" data-animate="fade-up">
+            <h3>Sejarah Singkat</h3>
+            <p>CHARMINGPARTS hadir dari kebutuhan nyata para pengguna dan bengkel kendaraan listrik di Indonesia akan sparepart yang mudah didapat, berkualitas, dan terpercaya. Berawal dari komunitas kecil pecinta kendaraan listrik, kami berkembang menjadi penyedia sparepart yang melayani bengkel, komunitas, dan pengguna individu di berbagai daerah.</p>
+          </div>
+          <div class="about__cards">
+            <div class="card-soft" data-animate="fade-up" data-delay="0">
+              <span class="card-soft__icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2 3 14h7l-1 8 10-13h-7l1-7Z"/></svg></span>
+              <h4>Visi</h4>
+              <p>Menjadi pusat sparepart kendaraan listrik paling dipercaya di Indonesia, mendukung transisi menuju mobilitas yang lebih bersih.</p>
+            </div>
+            <div class="card-soft" data-animate="fade-up" data-delay="100">
+              <span class="card-soft__icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l4 2"/></svg></span>
+              <h4>Misi</h4>
+              <p>Menyediakan sparepart original bergaransi, harga kompetitif, dan layanan yang cepat serta mudah diakses oleh siapa pun.</p>
+            </div>
+            <div class="card-soft" data-animate="fade-up" data-delay="200">
+              <span class="card-soft__icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21c4.5-3 7-6.5 7-10.5A7 7 0 0 0 5 10.5C5 14.5 7.5 18 12 21Z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
+              <h4>Tujuan</h4>
+              <p>Mempermudah perawatan kendaraan listrik agar performa tetap optimal dan masa pakai komponen lebih panjang.</p>
+            </div>
+          </div>
+        </div>
+        <div class="about__note" data-animate="fade-up">
+          <p><strong>Mengapa sparepart berkualitas itu penting?</strong> Komponen seperti baterai, controller, dan motor listrik bekerja secara terus-menerus dan saling memengaruhi performa satu sama lain. Sparepart yang tidak sesuai standar dapat menurunkan efisiensi energi, memperpendek umur baterai, bahkan membahayakan keselamatan pengguna. Karena itu, setiap produk di CHARMINGPARTS dipilih melalui proses kurasi kualitas yang ketat.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- KATALOG -->
+    <section class="section catalog" id="katalog">
+      <div class="container">
+        <p class="eyebrow eyebrow--center"><span class="eyebrow__dot"></span> Katalog Produk</p>
+        <h2 class="section__title section__title--center">Semua yang Dibutuhkan Kendaraan Listrik Anda</h2>
+        <div class="catalog__toolbar" data-animate="fade-up">
+          <div class="search-box">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <input type="text" id="searchInput" placeholder="Cari produk... (mis. Hub Motor, BMS)" aria-label="Cari produk" />
+          </div>
+          <div class="catalog__filters">
+            <select id="categoryFilter" aria-label="Filter kategori produk">
+              <option value="all">Semua Kategori</option>
+              <option value="Baterai">Baterai</option>
+              <option value="Motor Listrik">Motor Listrik</option>
+              <option value="Controller">Controller</option>
+              <option value="Sistem Pengisian">Sistem Pengisian</option>
+              <option value="Aksesoris">Aksesoris</option>
+            </select>
+            <select id="sortFilter" aria-label="Urutkan produk">
+              <option value="default">Urutkan: Default</option>
+              <option value="price-asc">Harga: Termurah</option>
+              <option value="price-desc">Harga: Termahal</option>
+            </select>
+          </div>
+        </div>
+        <div class="product-grid" id="productGrid"></div>
+        <p class="empty-state" id="emptyState" hidden>Produk tidak ditemukan. Coba kata kunci atau filter lain.</p>
+      </div>
+    </section>
+
+    <!-- CHECKOUT -->
+    <section class="section checkout" id="checkout">
+      <div class="container checkout__inner">
+        <div>
+          <p class="eyebrow"><span class="eyebrow__dot"></span> Checkout</p>
+          <h2 class="section__title">Selesaikan Pesanan Anda</h2>
+          <p class="checkout__intro">Lengkapi data di bawah untuk menyelesaikan pesanan demo. Tidak ada data yang disimpan ke server — ini adalah simulasi untuk keperluan expo.</p>
+          <form id="checkoutForm" class="form" novalidate>
+            <div class="form__row">
+              <label for="custName">Nama Pelanggan</label>
+              <input type="text" id="custName" name="custName" placeholder="Nama lengkap" required />
+            </div>
+            <div class="form__row form__row--split">
+              <div>
+                <label for="custPhone">Nomor Telepon</label>
+                <input type="tel" id="custPhone" name="custPhone" placeholder="08xxxxxxxxxx" required />
+              </div>
+              <div>
+                <label for="custEmail">Email</label>
+                <input type="email" id="custEmail" name="custEmail" placeholder="nama@email.com" required />
+              </div>
+            </div>
+            <div class="form__row">
+              <label for="custAddress">Alamat Pengiriman</label>
+              <textarea id="custAddress" name="custAddress" rows="3" placeholder="Alamat lengkap penerima" required></textarea>
+            </div>
+            <div class="form__row">
+              <label>Metode Pembayaran</label>
+              <div class="payment-options">
+                <label class="payment-option"><input type="radio" name="payment" value="Transfer Bank" checked /><span>Transfer Bank</span></label>
+                <label class="payment-option"><input type="radio" name="payment" value="E-Wallet" /><span>E-Wallet</span></label>
+                <label class="payment-option"><input type="radio" name="payment" value="COD" /><span>COD</span></label>
+              </div>
+            </div>
+            <button type="submit" class="btn btn--primary btn--block">Pesan Sekarang</button>
+          </form>
+        </div>
+        <aside class="order-summary">
+          <h3>Ringkasan Pesanan</h3>
+          <div id="checkoutItems" class="order-summary__items"></div>
+          <div class="order-summary__total">
+            <span>Total Belanja</span>
+            <strong id="checkoutTotal">Rp 0</strong>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- TESTIMONI -->
+    <section class="section testimonials" id="testimoni">
+      <div class="container">
+        <p class="eyebrow eyebrow--center"><span class="eyebrow__dot"></span> Testimoni</p>
+        <h2 class="section__title section__title--center">Dipercaya Komunitas Kendaraan Listrik</h2>
+        <div class="testimonial-grid" id="testimonialGrid"></div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section faq" id="faq">
+      <div class="container">
+        <p class="eyebrow eyebrow--center"><span class="eyebrow__dot"></span> FAQ</p>
+        <h2 class="section__title section__title--center">Pertanyaan yang Sering Diajukan</h2>
+        <div class="accordion" id="accordion">
+          <div class="accordion__item">
+            <button class="accordion__header">Apakah produk original? <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></button>
+            <div class="accordion__body"><p>Ya, seluruh produk yang dijual di CHARMINGPARTS adalah produk original dari distributor resmi dan telah melalui proses kurasi kualitas sebelum dipasarkan.</p></div>
+          </div>
+          <div class="accordion__item">
+            <button class="accordion__header">Apakah tersedia garansi? <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></button>
+            <div class="accordion__body"><p>Setiap produk dilengkapi garansi resmi dengan durasi yang bervariasi tergantung jenis komponen, mulai dari garansi servis hingga garansi penggantian unit.</p></div>
+          </div>
+          <div class="accordion__item">
+            <button class="accordion__header">Berapa lama pengiriman? <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></button>
+            <div class="accordion__body"><p>Estimasi pengiriman 1–3 hari kerja untuk wilayah Jawa, dan 3–7 hari kerja untuk luar Jawa, tergantung jasa kirim yang dipilih.</p></div>
+          </div>
+          <div class="accordion__item">
+            <button class="accordion__header">Apakah melayani seluruh Indonesia? <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></button>
+            <div class="accordion__body"><p>Ya, CHARMINGPARTS melayani pengiriman ke seluruh wilayah Indonesia melalui mitra jasa logistik terpercaya.</p></div>
+          </div>
+          <div class="accordion__item">
+            <button class="accordion__header">Bagaimana cara menambahkan foto produk lokal? <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></button>
+            <div class="accordion__body"><p>Buat folder <strong>images/products/</strong> di samping file index.html, lalu simpan foto produk di dalamnya. Kemudian tambahkan field <strong>image: "images/products/nama-file.jpg"</strong> pada data produk yang ada di bagian script JavaScript. Foto akan otomatis tampil menggantikan ikon SVG.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- KONTAK -->
+    <section class="section contact" id="kontak">
+      <div class="container contact__inner">
+        <div>
+          <p class="eyebrow"><span class="eyebrow__dot"></span> Kontak</p>
+          <h2 class="section__title">Hubungi Kami</h2>
+          <p class="checkout__intro">Punya pertanyaan seputar produk atau pesanan? Tim kami siap membantu.</p>
+          <ul class="contact-list">
+            <li><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21c4.5-3 7-6.5 7-10.5A7 7 0 0 0 5 10.5C5 14.5 7.5 18 12 21Z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Jl. Teknologi Hijau No. 88, Jakarta Selatan, Indonesia</span></li>
+            <li><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15.5c0 .6-.4 1-1 1h-1a2 2 0 0 0-2 2v1c0 .6-.4 1-1 1A14 14 0 0 1 3 7.5c0-.6.4-1 1-1h1a2 2 0 0 0 2-2v-1c0-.6.4-1 1-1h2.5"/></svg><span>WhatsApp: 0812-3456-7890</span></li>
+            <li><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span>halo@charmingparts.id</span></li>
+            <li><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l4 2"/></svg><span>Senin–Sabtu, 09.00–18.00 WIB</span></li>
+          </ul>
+          <div class="map-placeholder" aria-label="Placeholder peta lokasi">
+            <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21c4.5-3 7-6.5 7-10.5A7 7 0 0 0 5 10.5C5 14.5 7.5 18 12 21Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+            <span>Peta lokasi (placeholder untuk demo expo)</span>
+          </div>
+        </div>
+        <form class="form contact-form" id="contactForm">
+          <h3>Kirim Pesan</h3>
+          <div class="form__row"><label for="msgName">Nama</label><input type="text" id="msgName" placeholder="Nama Anda" required /></div>
+          <div class="form__row"><label for="msgEmail">Email</label><input type="email" id="msgEmail" placeholder="email@anda.com" required /></div>
+          <div class="form__row"><label for="msgText">Pesan</label><textarea id="msgText" rows="4" placeholder="Tulis pesan Anda di sini..." required></textarea></div>
+          <button type="submit" class="btn btn--primary btn--block">Kirim Pesan</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__brand">
+        <a href="#beranda" class="logo logo--footer">
+          <span class="logo__mark"><svg viewBox="0 0 32 32" width="26" height="26" fill="none"><path d="M18 2 L7 18 H14.5 L13 30 L25 13 H17.5 L18 2 Z" fill="currentColor"/></svg></span>
+          <span class="logo__text">CHARMING<span class="logo__accent">PARTS</span></span>
+        </a>
+        <p>Pusat Sparepart Kendaraan Listrik Berkualitas. Mendukung mobilitas bersih untuk masa depan Indonesia.</p>
+      </div>
+      <div class="footer__col">
+        <h4>Navigasi</h4>
+        <a href="#beranda">Beranda</a>
+        <a href="#tentang">Tentang Kami</a>
+        <a href="#katalog">Katalog Produk</a>
+        <a href="#testimoni">Testimoni</a>
+        <a href="#faq">FAQ</a>
+      </div>
+      <div class="footer__col">
+        <h4>Bantuan</h4>
+        <a href="#checkout">Checkout</a>
+        <a href="#kontak">Kontak</a>
+        <a href="#faq">Garansi &amp; Pengiriman</a>
+      </div>
+      <div class="footer__col">
+        <h4>Media Sosial</h4>
+        <div class="social-row">
+          <a href="#" aria-label="Instagram" class="social-icon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg></a>
+          <a href="#" aria-label="Facebook" class="social-icon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 9h2V6h-2c-1.7 0-3 1.3-3 3v2H9v3h2v6h3v-6h2l1-3h-3V9c0-.6.4-1 1-1Z"/></svg></a>
+          <a href="#" aria-label="TikTok" class="social-icon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M16 3v9.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M16 3a5 5 0 0 0 5 5"/></svg></a>
+        </div>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <p>&copy; 2026 CHARMINGPARTS. Proyek Demo Expo — Seluruh data bersifat statis untuk keperluan presentasi.</p>
+    </div>
+  </footer>
+
+  <button id="backToTop" class="back-to-top" aria-label="Kembali ke atas">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+  </button>
+
+  <!-- MODAL PRODUK -->
+  <div class="modal-overlay" id="productModal" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal__close" id="modalClose" aria-label="Tutup detail produk">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+      <div class="modal__body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- KERANJANG -->
+  <div class="cart-overlay" id="cartOverlay"></div>
+  <aside class="cart-panel" id="cartPanel" aria-hidden="true">
+    <div class="cart-panel__header">
+      <h3>Keranjang Belanja</h3>
+      <button class="modal__close" id="cartClose" aria-label="Tutup keranjang">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <div class="cart-panel__items" id="cartItems"></div>
+    <div class="cart-panel__footer">
+      <div class="cart-panel__subtotal"><span>Total</span><strong id="cartTotal">Rp 0</strong></div>
+      <a href="#checkout" class="btn btn--primary btn--block" id="goCheckout">Lanjut ke Checkout</a>
+    </div>
+  </aside>
+
+<script>
+/* ================================================================
+   DATA PRODUK
+   Untuk menampilkan foto lokal, tambahkan field:
+     image: "images/products/nama-file.jpg"
+   ke objek produk yang diinginkan.
+   Contoh:
+     { id:1, name:"Battery Pack 48V", image:"images/products/battery-48v.jpg", ... }
+   ================================================================ */
+const PRODUCTS = [
+  {
+    id: 1,
+    name: "Battery Pack 48V",
+    category: "Baterai",
+    price: 2850000,
+    stock: 24,
+    icon: "battery",
+    image: "image/products/battery-48v.jpg", // ← aktifkan jika foto tersedia
+    desc: "Baterai lithium 48V dengan daya tahan tinggi untuk kendaraan listrik harian.",
+    specs: { "Tegangan": "48V", "Kapasitas": "20Ah", "Tipe Sel": "Lithium-ion", "Garansi": "12 Bulan" }
+  },
+  {
+    id: 2,
+    name: "Battery Pack 72V",
+    category: "Baterai",
+    price: 4250000,
+    stock: 16,
+    icon: "battery",
+    image: "image/products/battery-72v.jpg",
+    desc: "Baterai 72V untuk performa jarak jauh dengan efisiensi energi optimal.",
+    specs: { "Tegangan": "72V", "Kapasitas": "30Ah", "Tipe Sel": "Lithium-ion", "Garansi": "12 Bulan" }
+  },
+  {
+    id: 3,
+    name: "BMS Smart Controller",
+    category: "Baterai",
+    price: 650000,
+    stock: 40,
+    icon: "chip",
+    image: "image/products/bms.jpg",
+    desc: "Modul Battery Management System untuk menjaga keseimbangan dan keamanan sel baterai.",
+    specs: { "Tipe": "Smart BMS", "Sel Didukung": "13S–20S", "Proteksi": "Overcharge & Short Circuit", "Garansi": "6 Bulan" }
+  },
+  {
+    id: 4,
+    name: "Hub Motor 1000W",
+    category: "Motor Listrik",
+    price: 1850000,
+    stock: 18,
+    icon: "motor",
+    image: "image/products/hub-motor-1000w.jpg",
+    desc: "Motor hub 1000W cocok untuk sepeda dan skuter listrik harian.",
+    specs: { "Daya": "1000 Watt", "Tegangan": "48V", "Tipe": "Brushless DC", "Garansi": "12 Bulan" }
+  },
+  {
+    id: 5,
+    name: "Hub Motor 2000W",
+    category: "Motor Listrik",
+    price: 3100000,
+    stock: 9,
+    icon: "motor",
+    image: "image/products/hub-motor-2000w.jpg",
+    desc: "Motor hub 2000W dengan torsi besar, ideal untuk kendaraan listrik performa tinggi.",
+    specs: { "Daya": "2000 Watt", "Tegangan": "72V", "Tipe": "Brushless DC", "Garansi": "12 Bulan" }
+  },
+  {
+    id: 6,
+    name: "Mid Drive Motor",
+    category: "Motor Listrik",
+    price: 3600000,
+    stock: 7,
+    icon: "motor",
+    image: "image/products/mid-drive-motor.jpg",
+    desc: "Motor penggerak tengah dengan efisiensi tinggi dan distribusi bobot lebih seimbang.",
+    specs: { "Daya": "1500 Watt", "Tegangan": "48–72V", "Tipe": "Mid Drive", "Garansi": "12 Bulan" }
+  },
+  {
+    id: 7,
+    name: "Controller 48V",
+    category: "Controller",
+    price: 980000,
+    stock: 30,
+    icon: "chip",
+    image: "image/products/48v controller.jpg",
+    desc: "Controller motor 48V dengan pengaturan kecepatan dan proteksi arus berlebih.",
+    specs: { "Tegangan": "48V", "Arus Maks": "30A", "Tipe": "Sine Wave", "Garansi": "6 Bulan" }
+  },
+  {
+    id: 8,
+    name: "Controller 72V",
+    category: "Controller",
+    price: 1250000,
+    stock: 22,
+    icon: "chip",
+    image: "image/products/72v controller.jpg",
+    desc: "Controller 72V untuk performa motor lebih responsif dan stabil.",
+    specs: { "Tegangan": "72V", "Arus Maks": "40A", "Tipe": "Sine Wave", "Garansi": "6 Bulan" }
+  },
+  {
+    id: 9,
+    name: "Fast Charger 48V",
+    category: "Sistem Pengisian",
+    price: 720000,
+    stock: 35,
+    icon: "charger",
+    image: "image/products/fast charger.jpg",
+    desc: "Charger cepat untuk mengisi daya baterai dalam waktu singkat tanpa mengurangi umur sel.",
+    specs: { "Tegangan Input": "100–240V", "Output": "48V/5A", "Waktu Isi": "± 2 Jam", "Garansi": "6 Bulan" }
+  },
+  {
+    id: 10,
+    name: "Smart Charger",
+    category: "Sistem Pengisian",
+    price: 540000,
+    stock: 3,
+    icon: "charger",
+    image: "image/products/smart charger.jpg",
+    desc: "Charger pintar dengan indikator otomatis dan proteksi pengisian berlebih.",
+    specs: { "Tegangan Input": "100–240V", "Output": "48V/3A", "Indikator": "LED Otomatis", "Garansi": "6 Bulan" }
+  },
+  {
+    id: 11,
+    name: "Digital Speedometer",
+    category: "Aksesoris",
+    price: 310000,
+    stock: 50,
+    icon: "gauge",
+    image: "image/products/spedometer.jpg",
+    desc: "Speedometer digital dengan tampilan jelas untuk memantau kecepatan dan daya baterai.",
+    specs: { "Tipe": "Digital LCD", "Fitur": "Indikator Baterai", "Tahan Air": "IP65", "Garansi": "3 Bulan" }
+  },
+  {
+    id: 12,
+    name: "Throttle Electric",
+    category: "Aksesoris",
+    price: 145000,
+    stock: 60,
+    icon: "throttle",
+    image: "image/products/throtle.jpg",
+    desc: "Tarikan gas elektrik yang responsif dan nyaman digenggam untuk penggunaan harian.",
+    specs: { "Tipe": "Half Grip", "Tegangan": "Universal 36–72V", "Material": "ABS + Karet", "Garansi": "3 Bulan" }
+  }
+];
+
+/* ================================================================
+   DATA TESTIMONI
+   ================================================================ */
+const TESTIMONIALS = [
+  { name: "Bengkel EV Nusantara", role: "Mitra Bengkel", rating: 5, text: "Sparepart selalu tersedia dan kualitasnya konsisten. Sangat membantu operasional bengkel kami sehari-hari." },
+  { name: "Komunitas Motor Listrik", role: "Komunitas", rating: 5, text: "Harga kompetitif dan pengiriman cepat. Anggota komunitas kami banyak yang jadi pelanggan tetap." },
+  { name: "Arif Wibowo", role: "Pelanggan Individu", rating: 4, text: "Baterai yang saya beli awet dan performanya sesuai spesifikasi. Pelayanan juga ramah dan responsif." },
+  { name: "Rizky Pratama", role: "Teknisi EV", rating: 5, text: "BMS Smart Controller dari sini kualitasnya bagus, proteksinya bekerja dengan baik. Sangat direkomendasikan!" },
+  { name: "Bengkel Setrum Jaya", role: "Mitra Bengkel", rating: 5, text: "Stok lengkap untuk hampir semua kebutuhan motor listrik. Jadi langganan utama bengkel kami." },
+  { name: "Dewi Anggraini", role: "Pengguna Skuter Listrik", rating: 4, text: "Proses checkout mudah dipahami dan respons admin cepat saat saya bertanya soal produk." }
+];
+
+/* ================================================================
+   IKON SVG (fallback jika tidak ada foto)
+   ================================================================ */
+const ICONS = {
+  battery: `<svg viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="7" width="16" height="10" rx="2"/><rect x="20" y="10" width="2" height="4" fill="currentColor" stroke="none"/><path d="M7 10v4M11 10v4"/></svg>`,
+  motor:   `<svg viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.6" fill="currentColor" stroke="none"/><path d="M12 4v2M12 18v2M4 12h2M18 12h2"/></svg>`,
+  chip:    `<svg viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg>`,
+  charger: `<svg viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8Z"/></svg>`,
+  gauge:   `<svg viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 18a7 7 0 1 1 14 0"/><path d="M12 18 16 11"/><circle cx="12" cy="18" r="1.4" fill="currentColor" stroke="none"/></svg>`,
+  throttle:`<svg viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="9" width="14" height="6" rx="3"/><path d="M16 10h4a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-4"/></svg>`
+};
+
+/* ================================================================
+   STATE
+   ================================================================ */
+let cart = [];
+let currentSearch = "";
+let currentCategory = "all";
+let currentSort = "default";
+
+/* ================================================================
+   UTILITY
+   ================================================================ */
+function formatRupiah(v) {
+  return "Rp " + v.toLocaleString("id-ID");
+}
+
+/* Render gambar produk: foto lokal jika ada, fallback ke SVG ikon */
+function renderProductImage(p, iconSize = 48) {
+  if (p.image) {
+    return `<img src="${p.image}" alt="${p.name}" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+            <span style="display:none; align-items:center; justify-content:center;">${iconSized(p.icon, iconSize)}</span>`;
+  }
+  return iconSized(p.icon, iconSize);
+}
+
+function iconSized(key, size) {
+  const icon = ICONS[key] || "";
+  return icon.replace(/width="\d+" height="\d+"/g, `width="${size}" height="${size}"`);
+}
+
+/* ================================================================
+   RENDER KATALOG
+   ================================================================ */
+function renderProducts() {
+  const grid = document.getElementById("productGrid");
+  const emptyState = document.getElementById("emptyState");
+
+  let list = PRODUCTS.filter(p => currentCategory === "all" || p.category === currentCategory);
+
+  if (currentSearch.trim() !== "") {
+    const q = currentSearch.toLowerCase();
+    list = list.filter(p => p.name.toLowerCase().includes(q) || p.category.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q));
+  }
+
+  if (currentSort === "price-asc")  list = [...list].sort((a, b) => a.price - b.price);
+  if (currentSort === "price-desc") list = [...list].sort((a, b) => b.price - a.price);
+
+  emptyState.hidden = list.length !== 0;
+
+  grid.innerHTML = list.map(p => {
+    const stockLabel = p.stock === 0 ? "Habis" : p.stock <= 5 ? `Sisa ${p.stock}` : `Stok ${p.stock}`;
+    const stockClass = p.stock === 0 ? "out" : p.stock <= 5 ? "low" : "";
+    return `
+      <article class="product-card" data-animate="fade-up">
+        <div class="product-card__image">
+          ${renderProductImage(p, 48)}
+          <span class="product-card__stock ${stockClass}">${stockLabel}</span>
+        </div>
+        <div class="product-card__body">
+          <span class="product-card__cat">${p.category}</span>
+          <h3 class="product-card__name">${p.name}</h3>
+          <p class="product-card__desc">${p.desc}</p>
+          <p class="product-card__price">${formatRupiah(p.price)}</p>
+          <div class="product-card__actions">
+            <button class="btn btn--ghost" onclick="openProductModal(${p.id})">Detail</button>
+            <button class="btn btn--primary" onclick="addToCart(${p.id})" ${p.stock === 0 ? "disabled" : ""}>+ Keranjang</button>
+          </div>
+        </div>
+      </article>`;
+  }).join("");
+
+  observeAnimatedElements();
+}
+
+/* ================================================================
+   MODAL DETAIL PRODUK
+   ================================================================ */
+function openProductModal(id) {
+  const p = PRODUCTS.find(item => item.id === id);
+  if (!p) return;
+
+  const specsHtml = Object.entries(p.specs)
+    .map(([k, v]) => `<li><span>${k}</span><span>${v}</span></li>`)
+    .join("");
+
+  let stockBadge = "";
+  if (p.stock === 0)       stockBadge = `<span class="modal__stock-badge out">● Stok habis</span>`;
+  else if (p.stock <= 5)   stockBadge = `<span class="modal__stock-badge low">● Sisa ${p.stock} unit</span>`;
+  else                     stockBadge = `<span class="modal__stock-badge available">● Tersedia (${p.stock} unit)</span>`;
+
+  document.getElementById("modalBody").innerHTML = `
+    <div class="modal__image">
+      ${renderProductImage(p, 120)}
+    </div>
+    <div class="modal__info">
+      <span class="product-card__cat">${p.category}</span>
+      <h3 id="modalTitle">${p.name}</h3>
+      <p class="modal__price">${formatRupiah(p.price)}</p>
+      <ul class="modal__specs">${specsHtml}</ul>
+      <p class="modal__desc">${p.desc}</p>
+      ${stockBadge}
+      <button class="btn btn--primary btn--block" style="margin-top:6px;"
+        onclick="addToCart(${p.id}); closeProductModal();"
+        ${p.stock === 0 ? "disabled" : ""}>
+        Tambah ke Keranjang
+      </button>
+    </div>`;
+
+  const overlay = document.getElementById("productModal");
+  overlay.classList.add("active");
+  overlay.setAttribute("aria-hidden", "false");
+  document.body.style.overflow = "hidden";
+}
+
+function closeProductModal() {
+  const overlay = document.getElementById("productModal");
+  overlay.classList.remove("active");
+  overlay.setAttribute("aria-hidden", "true");
+  document.body.style.overflow = "";
+}
+
+/* ================================================================
+   KERANJANG
+   ================================================================ */
+function addToCart(id) {
+  const product = PRODUCTS.find(p => p.id === id);
+  if (!product || product.stock === 0) return;
+
+  const existing = cart.find(item => item.id === id);
+  if (existing) existing.qty += 1;
+  else cart.push({ id, qty: 1 });
+
+  renderCart();
+  showToast(`${product.name} ditambahkan ke keranjang`);
+}
+
+function removeFromCart(id) {
+  cart = cart.filter(item => item.id !== id);
+  renderCart();
+}
+
+function changeQty(id, delta) {
+  const item = cart.find(i => i.id === id);
+  if (!item) return;
+  item.qty += delta;
+  if (item.qty <= 0) removeFromCart(id);
+  else renderCart();
+}
+
+function getItemSubtotal(item) {
+  const p = PRODUCTS.find(p => p.id === item.id);
+  return p ? p.price * item.qty : 0;
+}
+
+function getCartTotal() {
+  return cart.reduce((sum, item) => sum + getItemSubtotal(item), 0);
+}
+
+function renderCart() {
+  const cartItemsEl  = document.getElementById("cartItems");
+  const cartCountEl  = document.getElementById("cartCount");
+  const cartTotalEl  = document.getElementById("cartTotal");
+
+  const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+  cartCountEl.textContent = totalQty;
+
+  if (cart.length === 0) {
+    cartItemsEl.innerHTML = `<p class="cart-empty">Keranjang Anda masih kosong.<br>Yuk pilih sparepart favoritmu!</p>`;
+  } else {
+    cartItemsEl.innerHTML = cart.map(item => {
+      const product = PRODUCTS.find(p => p.id === item.id);
+      if (!product) return "";
+      const thumbContent = product.image
+        ? `<img src="${product.image}" alt="${product.name}" onerror="this.style.display='none'" />${iconSized(product.icon, 26)}`
+        : iconSized(product.icon, 26);
+      return `
+        <div class="cart-item">
+          <div class="cart-item__thumb">${thumbContent}</div>
+          <div>
+            <p class="cart-item__name">${product.name}</p>
+            <p class="cart-item__price">${formatRupiah(product.price)}</p>
+            <div class="cart-item__qty">
+              <button onclick="changeQty(${product.id}, -1)" aria-label="Kurangi">−</button>
+              <span>${item.qty}</span>
+              <button onclick="changeQty(${product.id}, 1)" aria-label="Tambah">+</button>
+            </div>
+          </div>
+          <button class="cart-item__remove" onclick="removeFromCart(${product.id})" aria-label="Hapus dari keranjang">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14"/></svg>
+          </button>
+        </div>`;
+    }).join("");
+  }
+
+  cartTotalEl.textContent = formatRupiah(getCartTotal());
+  renderCheckoutSummary();
+}
+
+function renderCheckoutSummary() {
+  const checkoutItemsEl = document.getElementById("checkoutItems");
+  const checkoutTotalEl = document.getElementById("checkoutTotal");
+
+  if (cart.length === 0) {
+    checkoutItemsEl.innerHTML = `<p class="order-summary__empty">Belum ada produk di keranjang.</p>`;
+  } else {
+    checkoutItemsEl.innerHTML = cart.map(item => {
+      const product = PRODUCTS.find(p => p.id === item.id);
+      if (!product) return "";
+      return `<div class="order-summary__row">
+        <span>${product.name} × ${item.qty}</span>
+        <span>${formatRupiah(getItemSubtotal(item))}</span>
+      </div>`;
+    }).join("");
+  }
+
+  checkoutTotalEl.textContent = formatRupiah(getCartTotal());
+}
+
+/* ================================================================
+   PANEL KERANJANG
+   ================================================================ */
+function openCartPanel() {
+  document.getElementById("cartPanel").classList.add("active");
+  document.getElementById("cartOverlay").classList.add("active");
+  document.getElementById("cartPanel").setAttribute("aria-hidden", "false");
+  document.body.style.overflow = "hidden";
+}
+
+function closeCartPanel() {
+  document.getElementById("cartPanel").classList.remove("active");
+  document.getElementById("cartOverlay").classList.remove("active");
+  document.getElementById("cartPanel").setAttribute("aria-hidden", "true");
+  document.body.style.overflow = "";
+}
+
+/* ================================================================
+   TOAST
+   ================================================================ */
+let toastTimer = null;
+function showToast(message) {
+  const toast = document.getElementById("toast");
+  toast.textContent = message;
+  toast.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toast.classList.remove("show"), 2800);
+}
+
+/* ================================================================
+   RENDER TESTIMONI
+   ================================================================ */
+function renderTestimonials() {
+  const grid = document.getElementById("testimonialGrid");
+  grid.innerHTML = TESTIMONIALS.map(t => {
+    const initials = t.name.split(" ").slice(0, 2).map(w => w[0]).join("").toUpperCase();
+    const stars = "★".repeat(t.rating) + "☆".repeat(5 - t.rating);
+    return `
+      <div class="testimonial-card" data-animate="fade-up">
+        <div class="testimonial-card__stars">${stars}</div>
+        <p class="testimonial-card__text">"${t.text}"</p>
+        <div class="testimonial-card__author">
+          <div class="testimonial-card__avatar">${initials}</div>
+          <div>
+            <strong>${t.name}</strong>
+            <span>${t.role}</span>
+          </div>
+        </div>
+      </div>`;
+  }).join("");
+  observeAnimatedElements();
+}
+
+/* ================================================================
+   ACCORDION FAQ
+   ================================================================ */
+function initAccordion() {
+  document.querySelectorAll(".accordion__item").forEach(item => {
+    const header = item.querySelector(".accordion__header");
+    const body   = item.querySelector(".accordion__body");
+    header.addEventListener("click", () => {
+      const isActive = item.classList.contains("active");
+      // Tutup semua
+      document.querySelectorAll(".accordion__item").forEach(other => {
+        other.classList.remove("active");
+        other.querySelector(".accordion__body").style.maxHeight = null;
+      });
+      // Buka yang diklik
+      if (!isActive) {
+        item.classList.add("active");
+        body.style.maxHeight = body.scrollHeight + "px";
+      }
+    });
+  });
+}
+
+/* ================================================================
+   NAVBAR & BACK TO TOP
+   ================================================================ */
+function initHeaderBehavior() {
+  const backToTop = document.getElementById("backToTop");
+  const hamburger = document.getElementById("hamburger");
+  const nav       = document.getElementById("nav");
+
+  window.addEventListener("scroll", () => {
+    backToTop.classList.toggle("show", window.scrollY > 400);
+  });
+
+  backToTop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+
+  hamburger.addEventListener("click", () => nav.classList.toggle("mobile-open"));
+
+  nav.querySelectorAll(".nav__link").forEach(link =>
+    link.addEventListener("click", () => nav.classList.remove("mobile-open"))
+  );
+}
+
+/* ================================================================
+   ANIMASI SCROLL
+   ================================================================ */
+function observeAnimatedElements() {
+  const elements = document.querySelectorAll("[data-animate]:not(.in-view)");
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const delay = Number(entry.target.dataset.delay || 0);
+        setTimeout(() => entry.target.classList.add("in-view"), delay);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  elements.forEach(el => observer.observe(el));
+}
+
+/* ================================================================
+   FORM CHECKOUT & KONTAK
+   ================================================================ */
+function initForms() {
+  document.getElementById("checkoutForm").addEventListener("submit", e => {
+    e.preventDefault();
+    if (cart.length === 0) {
+      alert("Keranjang Anda masih kosong.\nSilakan pilih produk terlebih dahulu.");
+      return;
+    }
+    const nama    = document.getElementById("custName").value;
+    const payment = document.querySelector('input[name="payment"]:checked').value;
+    alert(`✅ Pesanan berhasil dibuat! (Demo Expo)\n\nNama: ${nama}\nPembayaran: ${payment}\nTotal: ${formatRupiah(getCartTotal())}`);
+    document.getElementById("checkoutForm").reset();
+    cart = [];
+    renderCart();
+  });
+
+  document.getElementById("contactForm").addEventListener("submit", e => {
+    e.preventDefault();
+    const nama = document.getElementById("msgName").value;
+    alert(`✅ Pesan dari ${nama} berhasil dikirim! (Demo Expo)\nTim kami akan segera menghubungi Anda.`);
+    document.getElementById("contactForm").reset();
+  });
+}
+
+/* ================================================================
+   INISIALISASI APLIKASI
+   ================================================================ */
+document.addEventListener("DOMContentLoaded", () => {
+  // Render konten awal
+  renderProducts();
+  renderTestimonials();
+  renderCart();
+
+  // Pencarian real-time
+  document.getElementById("searchInput").addEventListener("input", e => {
+    currentSearch = e.target.value;
+    renderProducts();
+  });
+
+  // Filter kategori
+  document.getElementById("categoryFilter").addEventListener("change", e => {
+    currentCategory = e.target.value;
+    renderProducts();
+  });
+
+  // Sorting harga
+  document.getElementById("sortFilter").addEventListener("change", e => {
+    currentSort = e.target.value;
+    renderProducts();
+  });
+
+  // Modal: tombol tutup + klik luar
+  document.getElementById("modalClose").addEventListener("click", closeProductModal);
+  document.getElementById("productModal").addEventListener("click", e => {
+    if (e.target.id === "productModal") closeProductModal();
+  });
+
+  // Keranjang: buka & tutup
+  document.getElementById("cartToggle").addEventListener("click", openCartPanel);
+  document.getElementById("cartClose").addEventListener("click", closeCartPanel);
+  document.getElementById("cartOverlay").addEventListener("click", closeCartPanel);
+  document.getElementById("goCheckout").addEventListener("click", () => {
+    closeCartPanel();
+  });
+
+  // ESC untuk tutup modal/keranjang
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape") {
+      closeProductModal();
+      closeCartPanel();
+    }
+  });
+
+  initAccordion();
+  initHeaderBehavior();
+  initForms();
+  observeAnimatedElements();
+});
+</script>
+</body>
+</html>
